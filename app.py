@@ -51,8 +51,8 @@ SITE_DATA = {
     "header": "=ズダディス // zdadiss",
     "gif_url": "/static/l-lawliet.gif",
     "socials": [
-        {"name": "youtube", "url": "https://youtube.com", "icon": "yt"},
-        {"name": "steam", "url": "https://steamcommunity.com", "icon": "steam"},
+        {"name": "youtube", "url": "https://youtube.com/@zdadiss", "icon": "yt"},
+        {"name": "steam", "url": "https://steamcommunity.com/profiles/76561199831957121/", "icon": "steam"},
     ],
     "about_text": (
         "welcome to my corner of the internet. i'm zdadiss (ズダディス), "
@@ -64,10 +64,10 @@ SITE_DATA = {
         "games": "geometry dash, osu!, chess, indie games",
         "rotation": "fragrances, vocaloid / music, anime, arch linux, japanese",
         "profiles": [
-            {"name": "fragrantica", "url": "https://fragrantica.com"},
-            {"name": "psn", "url": "https://psnprofiles.com"},
-            {"name": "lichess", "url": "https://lichess.org"},
-            {"name": "github", "url": "https://github.com"},
+            {"name": "fragrantica", "url": "https://www.fragrantica.com/@zdadiss"},
+            {"name": "psn", "url": "https://psnprofiles.com/zdadiss"},
+            {"name": "chess", "url": "https://www.chess.com/member/zdadiss"},
+            {"name": "github", "url": "https://github.com/zdadiss"},
         ],
     },
 }
