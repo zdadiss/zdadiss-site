@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ data.title }}</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: "Choco cooky";
+      src: url("/static/ChocoCooky.ttf") format("truetype");
+      font-display: swap;
+    }
+
+    * { box-sizing: border-box; border-radius: 0px !important; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background-color: #f4f4f5;
+      color: #09090b;
+      font-family: "Choco cooky", "JetBrains Mono", monospace;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 1rem;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .equalizer-bg {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 0 12px;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    .eq-bar {
+      flex: 1;
+      background: #27272a;
+      animation: eqPulse var(--dur, 1.4s) ease-in-out infinite alternate;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes eqPulse {
+      0%   { height: var(--min-h, 15%); }
+      100% { height: var(--max-h, 75%); }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 620px;
+      background: #ffffff;
+      border: 1px solid #09090b;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+      padding: 2.5rem;
+    }
+
+    .top-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+    .left-col { display: flex; flex-direction: column; gap: 1.1rem; }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: #09090b;
+      text-decoration: none;
+      font-size: 1rem;
+      width: fit-content;
+      transition: opacity 0.15s ease;
+    }
+    .social-link:hover { opacity: 0.6; }
+    .social-link svg { width: 18px; height: 18px; fill: currentColor; }
+
+    .cycle-btn {
+      margin-top: 0.5rem;
+      width: 100%;
+      height: 3.5rem;
+      background: #09090b;
+      color: #ffffff;
+      border: 1px solid #09090b;
+      font-family: inherit;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .cycle-btn:hover { background: #ffffff; color: #09090b; }
+
+    .gif-box img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+      border: 1px solid #09090b;
+    }
+
+    .main-handle { margin-top: 2rem; font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; }
+    .divider { border: none; border-top: 1px solid #09090b; margin: 1.25rem 0; }
+    .slide { display: none; animation: fadeSlide 0.35s ease forwards; }
+    .slide.active { display: block; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title { font-size: 1.35rem; font-weight: 700; margin-bottom: 0.85rem; }
+    .bio-text { font-size: 0.98rem; line-height: 1.65; color: #18181b; }
+    .interest-row { font-size: 0.95rem; line-height: 1.7; margin-bottom: 0.6rem; }
+    .interest-row a { color: #09090b; text-decoration: underline; }
+
+    .quick-nav {
+      position: fixed;
+      bottom: 14px;
+      right: 16px;
+      z-index: 2;
+      background: #ffffff;
+      border: 1px solid #09090b;
+      padding: 0.35rem 0.65rem;
+      font-size: 0.85rem;
+    }
+    .quick-nav button {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: inherit;
+      color: #09090b;
+      cursor: pointer;
+    }
+    .quick-nav button.active-tab { font-weight: 700; text-decoration: underline; }
+
+    .music-widget {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      z-index: 2;
+      width: 222px;
+      background: #ffffff;
+      border: 1px solid #09090b;
+      padding: 0.4rem 0.7rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+    }
+    .music-btn {
+      background: #09090b;
+      color: #ffffff;
+      border: 1px solid #09090b;
+      width: 24px;
+      height: 24px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .music-btn:hover { background: #ffffff; color: #09090b; }
+    .yt-box { width: 200px; height: 200px; }
+    #musicTitle { max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    @media (max-width: 1100px) {
+      body { flex-direction: column; padding-top: 1rem; }
+      .music-widget { position: relative; top: 0; right: 0; margin-bottom: 1rem; }
+    }
+
+    @media (max-width: 560px) {
+      .top-grid { grid-template-columns: 1fr; }
+      .card { padding: 1.5rem; }
+    }
+    .eq-bar { animation-play-state: paused; }
+    body.playing .eq-bar { animation-play-state: running; }
+  </style>
+</head>
+<body>
+
+  <div class="music-widget">
+    <button class="music-btn" onclick="prevTrack()" title="Previous">⏮</button>
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()" title="Play/Pause">▶</button>
+    <button class="music-btn" onclick="nextTrack()" title="Next">⏭</button>
+    <span id="musicTitle">Loading...</span>
+    <div class="yt-box"><div id="ytPlayer"></div></div>
+  </div>
+
+  <div class="equalizer-bg" id="eqBg"></div>
+
+  <main class="card">
+    <div class="top-grid">
+      <div class="left-col">
+        <a class="social-link" href="{{ data.socials[0].url }}" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          <span>youtube</span>
+        </a>
+
+        <a class="social-link" href="{{ data.socials[1].url }}" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-9.9 8.7l5.3 2.2a2.8 2.8 0 0 1 1.6-.5l2.4-3.5v-.1a3.8 3.8 0 1 1 3.8 3.8h-.1l-3.4 2.4a2.8 2.8 0 0 1-5.5.8L2.5 14.3A10 10 0 1 0 12 2z"/></svg>
+          <span>steam</span>
+        </a>
+
+        <button class="cycle-btn" id="cycleBtn" onclick="nextSlide()">
+          <span id="btnIcon">ⓘ</span>
+          <span id="btnLabel">about me</span>
+        </button>
+      </div>
+
+      <div class="gif-box">
+        <img src="{{ data.gif_url }}" alt="L Lawliet" />
+      </div>
+    </div>
+
+    <h1 class="main-handle">{{ data.header }}</h1>
+
+    <section class="slide active" id="slide-home"></section>
+
+    <section class="slide" id="slide-about">
+      <hr class="divider" />
+      <h2 class="section-title">★ ~aboutme~ ★</h2>
+      <p class="bio-text">{{ data.about_text }}</p>
+    </section>
+
+    <section class="slide" id="slide-interests">
+      <hr class="divider" />
+      <h2 class="section-title">★ ~interests~ ★</h2>
+      <p class="interest-row"><strong>games</strong> — {{ data.interests.games }}</p>
+      <p class="interest-row"><strong>rotation</strong> — {{ data.interests.rotation }}</p>
+      <p class="interest-row">
+        <strong>profiles</strong> —
+        {% for p in data.interests.profiles %}
+          <a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.name }}</a>{% if not loop.last %} / {% endif %}
+        {% endfor %}
+      </p>
+    </section>
+  </main>
+
+  <nav class="quick-nav">
+    <button class="active-tab" id="nav-home" onclick="goToSlide(0)">home</button> /
+    <button id="nav-about" onclick="goToSlide(1)">about</button> /
+    <button id="nav-interests" onclick="goToSlide(2)">interests</button>
+  </nav>
+
+  <script>
+    const eqBg = document.getElementById("eqBg");
+    for (let i = 0; i < 22; i++) {
+      const bar = document.createElement("div");
+      bar.className = "eq-bar";
+      bar.style.setProperty("--min-h", `${10 + Math.floor(Math.random() * 20)}%`);
+      bar.style.setProperty("--max-h", `${45 + Math.floor(Math.random() * 45)}%`);
+      bar.style.setProperty("--dur", `${(0.9 + Math.random() * 1.1).toFixed(2)}s`);
+      bar.style.setProperty("--delay", `${(Math.random() * -1.5).toFixed(2)}s`);
+      eqBg.appendChild(bar);
+    }
+
+    const slides = [
+      { id: "slide-home", nav: "nav-home", icon: "ⓘ", label: "about me" },
+      { id: "slide-about", nav: "nav-about", icon: "→", label: "interests" },
+      { id: "slide-interests", nav: "nav-interests", icon: "←", label: "home" }
+    ];
+    let current = 0;
+
+    function goToSlide(index) {
+      current = index;
+      slides.forEach((s, i) => {
+        document.getElementById(s.id).classList.toggle("active", i === current);
+        document.getElementById(s.nav).classList.toggle("active-tab", i === current);
+      });
+      document.getElementById("btnIcon").textContent = slides[current].icon;
+      document.getElementById("btnLabel").textContent = slides[current].label;
+    }
+
+    function nextSlide() {
+      goToSlide((current + 1) % slides.length);
+    }
+
+    const PLAYLIST_ID = "PLUYIb9feXFxTcIw19uVFBMZ2sdlmlG9hI";
+    const musicBtn = document.getElementById("musicBtn");
+    const musicTitle = document.getElementById("musicTitle");
+    let player, ready = false;
+
+    function toggleMusic() {
+      if (!ready) return;
+      if (player.getPlayerState() === YT.PlayerState.PLAYING) player.pauseVideo();
+      else player.playVideo();
+    }
+
+    function nextTrack() { if (ready) player.nextVideo(); }
+    function prevTrack() { if (ready) player.previousVideo(); }
+
+    function showTitle() {
+      const info = player.getVideoData();
+      musicTitle.textContent = (info && info.title) || "My playlist";
+    }
+
+    // Called by YouTube's script once it has loaded.
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player("ytPlayer", {
+        width: 200,
+        height: 200,
+        playerVars: { listType: "playlist", list: PLAYLIST_ID, playsinline: 1 },
+        events: {
+          onReady: () => { ready = true; player.setLoop(true); showTitle(); },
+          onStateChange: (e) => {
+            musicBtn.textContent = e.data === YT.PlayerState.PLAYING ? "❚❚" : "▶";
+            showTitle();
+            document.body.classList.toggle("playing", e.data === YT.PlayerState.PLAYING);
+          },
+          onError: () => { musicTitle.textContent = "Can't play this video"; }
+        }
+      });
+    }
+
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+  </script>
+</body>
+</html>
