@@ -48,7 +48,7 @@ def load_yt_json():
 
 SITE_DATA = {
     "title": "ズダディス // zdadiss",
-    "header": "=ズダディス // zdadiss",
+    "header": "ズダディス // zdadiss",
     "gif_url": "/static/l-lawliet.gif",
     "socials": [
         {"name": "youtube", "url": "https://youtube.com/@zdadiss", "icon": "yt"},
